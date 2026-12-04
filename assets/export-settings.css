@@ -1,0 +1,22 @@
+:root {
+    color-scheme: light dark;
+    font: 14px/1.45 "Microsoft YaHei UI", system-ui, sans-serif;
+    color: light-dark(#152436,#eef5fc);
+    background: light-dark(#fff,#192433);
+    --muted: light-dark(#516175,#a3b2c6);
+    --border: light-dark(#d9e3ed,#34465a);
+    --tint: light-dark(#f1f6fb,#232f40);
+    --accent: light-dark(#115fae,#9acbff);
+}
+* { box-sizing: border-box; }
+body { margin: 0; width: 300px; }
+main { padding: 16px; }
+h1 { margin: 0 0 14px; font-size: 16px; font-weight: 650; }
+.main-setting, dl > div, footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.main-setting { padding: 9px; background: var(--tint); border: 1px solid var(--border); border-radius: 8px; }
+select { border: 1px solid var(--border); border-radius: 5px; font: inherit; padding: 4px; color: inherit; }
+dl { margin: 10px 2px; }
+dl > div { padding: 4px; }
+dd { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--border); padding-top: 9px; font-size: 12px; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }

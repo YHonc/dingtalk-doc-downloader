@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钉钉文档下载设置</title>
+<link rel="stylesheet" href="export-settings.css">
+<main>
+    <h1>钉钉文档下载设置</h1>
+    <label class="main-setting">
+        <span>批量导出文档格式</span>
+        <select id="document-format">
+            <option value=".docx">DOCX</option>
+            <option value=".pdf">PDF</option>
+            <option value=".md">Markdown</option>
+        </select>
+    </label>
+    <dl>
+        <div><dt>电子表格</dt><dd>XLSX</dd></div>
+        <div><dt>白板与脑图</dt><dd>JPG</dd></div>
+        <div><dt>普通文件</dt><dd>原格式</dd></div>
+    </dl>
+    <footer>
+        <a href="https://github.com/YHonc/dingtalk-doc-downloader#readme" target="_blank" rel="noopener noreferrer">使用说明</a>
+        <span id="save-status" role="status"></span>
+    </footer>
+</main>
+<script src="export-settings.js"></script>
+</html>

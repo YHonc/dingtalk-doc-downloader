@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "钉钉文档下载",
+  "version": "1.1.0",
+  "description": "从钉钉下载当前文档或批量导出同目录文件，支持 Markdown、DOCX、PDF、XLSX 和 JPG。",
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://alidocs.dingtalk.com/*",
+    "https://docs.dingtalk.com/*"
+  ],
+  "action": {
+    "default_title": "钉钉文档下载设置",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_popup": "assets/export-settings.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://alidocs.dingtalk.com/*",
+        "https://docs.dingtalk.com/*"
+      ],
+      "js": [
+        "assets/page-markdown-local.js",
+        "assets/content-CpZ4ietR.js",
+        "assets/floating-export.js"
+      ],
+      "css": [
+        "assets/content-Bz8Gre7w.css",
+        "assets/floating-export.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

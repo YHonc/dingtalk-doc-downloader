@@ -1,0 +1,180 @@
+#xy-floating-export {
+    all: initial;
+    position: fixed;
+    z-index: 2147483000;
+    color-scheme: light dark;
+    --xy-surface: #fff;
+    --xy-ink: #152436;
+    --xy-muted: #516175;
+    --xy-border: #d9e3ed;
+    --xy-tint: #f1f6fb;
+    --xy-accent: #115fae;
+    --xy-hover: #e5f0fb;
+    font: 14px/1.45 "Microsoft YaHei UI", system-ui, sans-serif;
+    color: var(--xy-ink);
+}
+
+#xy-floating-export *, #xy-floating-export *::before, #xy-floating-export *::after {
+    box-sizing: border-box;
+}
+
+#xy-floating-export[hidden], #xy-floating-export [hidden] { display: none !important; }
+
+@media (prefers-color-scheme: dark) {
+    #xy-floating-export {
+        --xy-surface: #192433;
+        --xy-ink: #eef5fc;
+        --xy-muted: #a3b2c6;
+        --xy-border: #34465a;
+        --xy-tint: #232f40;
+        --xy-accent: #9acbff;
+        --xy-hover: #2b4056;
+    }
+}
+
+#xy-floating-export :is(.xy-export-ball, .xy-export-format, .xy-export-batch, .xy-export-primary) {
+    margin: 0;
+    font: inherit;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+
+#xy-floating-export :is(button, a):focus-visible {
+    outline: 2px solid var(--xy-accent);
+    outline-offset: 2px;
+}
+
+#xy-floating-export .xy-export-ball {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 0;
+    border: 1px solid #68a3de;
+    background: #115fae;
+    color: #fff;
+    box-shadow: 0 4px 16px #132b4852;
+    touch-action: none;
+    user-select: none;
+}
+
+#xy-floating-export .xy-export-ball:hover { background: #0b5094; }
+#xy-floating-export[data-dragging="true"] .xy-export-ball { cursor: grabbing; }
+
+#xy-floating-export .xy-export-icon {
+    position: relative;
+    display: block;
+    width: 21px;
+    height: 19px;
+    margin-top: -1px;
+    border-bottom: 2px solid currentColor;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(currentColor,currentColor) center 1px / 2px 11px no-repeat;
+}
+
+#xy-floating-export .xy-export-icon::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+#xy-floating-export .xy-export-ball[aria-expanded="true"] .xy-export-icon {
+    border: 0;
+    background: linear-gradient(currentColor,currentColor) center / 17px 2px no-repeat;
+}
+
+#xy-floating-export .xy-export-ball[aria-expanded="true"] .xy-export-icon::after { display: none; }
+
+#xy-floating-export:is([data-export-state="working"], [data-export-state="complete"]) .xy-export-ball::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--xy-surface);
+    border-radius: 50%;
+    background: #31a568;
+}
+
+#xy-floating-export[data-export-state="working"] .xy-export-ball::after { background: #edab39; }
+
+#xy-floating-export .xy-export-panel {
+    position: absolute;
+    width: min(340px, calc(100vw - 24px));
+    overflow: auto;
+    background: var(--xy-surface);
+    border: 1px solid var(--xy-border);
+    border-radius: 15px;
+    padding: 13px;
+    box-shadow: 0 8px 34px #132b482b;
+    overscroll-behavior: contain;
+}
+
+#xy-floating-export h2 {
+    font: 650 15px/1.5 "Microsoft YaHei UI", system-ui, sans-serif;
+    margin: 0 0 10px 2px;
+    color: var(--xy-ink);
+}
+
+#xy-floating-export .xy-export-formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+#xy-floating-export .xy-export-format,
+#xy-floating-export .xy-export-primary {
+    padding: 6px 10px;
+    color: var(--xy-accent);
+    background: var(--xy-tint);
+    border: 1px solid var(--xy-border);
+    border-radius: 7px;
+    font-weight: 590;
+}
+
+#xy-floating-export .xy-export-format:hover,
+#xy-floating-export .xy-export-batch:hover { background: var(--xy-hover); }
+
+#xy-floating-export .xy-export-format:disabled,
+#xy-floating-export .xy-export-primary:disabled { cursor: wait; opacity: .6; }
+
+#xy-floating-export .xy-export-status {
+    color: var(--xy-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#xy-floating-export .xy-export-status:not(:empty) { margin: 4px 2px 10px; }
+
+#xy-floating-export .xy-export-batch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 7px 9px;
+    text-align: left;
+    background: transparent;
+    color: var(--xy-ink);
+    border: 0;
+    border-radius: 7px;
+}
+
+#xy-floating-export .xy-export-batch span { font-size: 19px; line-height: 1; }
+#xy-floating-export .xy-export-batch[aria-expanded="true"] span { transform: rotate(90deg); }
+
+#xy-floating-export .xy-batch-body { margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--xy-border); }
+#xy-floating-export :is(.xy-batch-toolbar, .xy-batch-footer) { display: flex; align-items: center; gap: 8px; }
+#xy-floating-export .xy-batch-title { flex: 1; font-size: 12px; overflow-wrap: anywhere; }
+#xy-floating-export .xy-batch-list { max-height: 220px; overflow: auto; color: var(--xy-ink); }
+#xy-floating-export .xy-batch-footer { justify-content: flex-end; margin-top: 6px; font-size: 12px; color: var(--xy-muted); }
+#xy-floating-export .xy-batch-message + .xy-batch-message { margin-top: 10px; }
